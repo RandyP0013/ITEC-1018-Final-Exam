@@ -1,0 +1,35 @@
+﻿// Main
+Module main()
+    Declare Real gpa
+    Declare Int sat_score
+    Declare Int act_score
+    Declare Boolean qualifies
+
+
+    // Input
+    Display "Enter the GPA"
+    Input gpa
+    Display "Enter the SAT score (enter 0 if you did not take the SAT)"
+    Input sat_score
+    Display "Enter the ACT score (enter 0 if you did not take the ACT)"
+    Input act_score
+
+
+    // Calculation
+    IF gpa >= 3.5 AND (sat_score >= 1200 OR act_score >= 25) Then
+        Set qualifies = True
+    ELSE
+        Set qualifies = False
+    End If
+
+
+    // Results
+    Display "GPA: ", gpa
+    Display "SAT score: ", sat_score
+    Display "ACT score: ", act_score
+    IF qualifies == True Then
+        Display "The student qualifies for the scholarship."
+    ELSE
+        Display "The student does not qualify for the scholarship."
+    End If
+End Module
