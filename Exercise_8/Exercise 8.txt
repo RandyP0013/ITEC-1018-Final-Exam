@@ -1,0 +1,67 @@
+﻿// Main
+Module main()
+    Declare String phrase
+    Declare String cleaned
+    Declare String ch
+    Declare Int index
+    Declare Int char_count
+    Declare Int word_count
+    Declare Int left
+    Declare Int right
+    Declare Boolean is_palindrome
+
+
+    // Input
+    Display "Enter a sentence or phrase"
+    Input phrase
+
+
+    // Count characters excluding spaces, and build a cleaned string
+    Set char_count = 0
+    Set cleaned = ""
+    For index = 0 To length(phrase) - 1
+        Set ch = toUpper(phrase[index])
+        IF ch != " " Then
+            Set char_count = char_count + 1
+        End If
+        IF isLetter(ch) OR isDigit(ch) Then
+            Set cleaned = cleaned + ch
+        End If
+    End For
+
+
+    // Count words
+    Set word_count = 0
+    For index = 0 To length(phrase) - 1
+        IF phrase[index] != " " Then
+            IF index == 0 Then
+                Set word_count = word_count + 1
+            ELSE IF phrase[index - 1] == " " Then
+                Set word_count = word_count + 1
+            End If
+        End If
+    End For
+
+
+    // Check for a palindrome
+    Set is_palindrome = True
+    Set left = 0
+    Set right = length(cleaned) - 1
+    While left < right AND is_palindrome == True
+        IF cleaned[left] != cleaned[right] Then
+            Set is_palindrome = False
+        End If
+        Set left = left + 1
+        Set right = right - 1
+    End While
+
+
+    // Results
+    Display "Number of characters excluding spaces: ", char_count
+    Display "Number of words: ", word_count
+    IF is_palindrome == True AND length(cleaned) > 0 Then
+        Display "The phrase is a palindrome."
+    ELSE
+        Display "The phrase is not a palindrome."
+    End If
+End Module
