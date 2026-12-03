@@ -1,0 +1,90 @@
+﻿// Main
+Module main()
+    Declare Int choice
+
+
+    Set choice = 0
+    While choice != 4
+        Call showMenu()
+        Call getChoice(choice)
+
+
+        IF choice == 1 Then
+            Call circleArea()
+        ELSE IF choice == 2 Then
+            Call rectangleArea()
+        ELSE IF choice == 3 Then
+            Call triangleArea()
+        End If
+    End While
+End Module
+
+
+// Module
+Module showMenu()
+    Display "1. Calculate the area of a circle"
+    Display "2. Calculate the area of a rectangle"
+    Display "3. Calculate the area of a triangle"
+    Display "4. Exit the program"
+End Module
+
+
+// Input
+Module getChoice(Int Ref choice)
+    Display "Enter your choice"
+    Input choice
+
+
+    // Validate
+    While choice < 1 OR choice > 4
+        Display "ERROR: Please enter a choice between 1 and 4."
+        Display "Enter your choice"
+        Input choice
+    End While
+End Module
+
+
+// Module
+Module circleArea()
+    Constant Real PI = 3.14159
+    Declare Real radius
+    Declare Real area
+
+
+    Display "Enter the radius"
+    Input radius
+    Set area = PI * radius^2
+    Display "The area of the circle is ", area
+End Module
+
+
+// Module
+Module rectangleArea()
+    Declare Real length
+    Declare Real width
+    Declare Real area
+
+
+    Display "Enter the length"
+    Input length
+    Display "Enter the width"
+    Input width
+    Set area = length * width
+    Display "The area of the rectangle is ", area
+End Module
+
+
+// Module
+Module triangleArea()
+    Declare Real base
+    Declare Real height
+    Declare Real area
+
+
+    Display "Enter the base"
+    Input base
+    Display "Enter the height"
+    Input height
+    Set area = 0.5 * base * height
+    Display "The area of the triangle is ", area
+End Module
