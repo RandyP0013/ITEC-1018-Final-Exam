@@ -1,0 +1,47 @@
+﻿// Main
+Module main()
+    Declare Real loan_amount
+    Declare Real annual_rate
+    Declare Int years
+    Declare Real monthly_payment
+
+
+    Call getLoanData(loan_amount, annual_rate, years)
+    Set monthly_payment = calcMonthlyPayment(loan_amount, annual_rate, years)
+    Call displayPayment(monthly_payment)
+End Module
+
+
+// Input
+Module getLoanData(Real Ref loan_amount, Real Ref annual_rate, Int Ref years)
+    Display "Enter the loan amount"
+    Input loan_amount
+    Display "Enter the annual interest rate as a percent"
+    Input annual_rate
+    Display "Enter the number of years"
+    Input years
+End Module
+
+
+// Function
+Function Real calcMonthlyPayment(Real loan_amount, Real annual_rate, Int years)
+    Declare Real monthly_rate
+    Declare Int num_payments
+    Declare Real monthly_payment
+
+
+    Set monthly_rate = (annual_rate / 100) / 12
+    Set num_payments = years * 12
+    IF monthly_rate == 0 Then
+        Set monthly_payment = loan_amount / num_payments
+    ELSE
+        Set monthly_payment = loan_amount * monthly_rate * (1 + monthly_rate)^num_payments / ((1 + monthly_rate)^num_payments - 1)
+    End If
+    Return monthly_payment
+End Function
+
+
+// Results
+Module displayPayment(Real monthly_payment)
+    Display "Monthly payment: $", monthly_payment
+End Module
