@@ -1,0 +1,20 @@
+﻿// Main
+Module main()
+    Declare Int course_number
+
+
+    Display "Enter a course number"
+    Input course_number
+
+
+    // Validate
+    While course_number < 1000 OR course_number > 9999 OR course_number MOD 2 != 0
+        Display "ERROR: The course number must be an even integer between 1000 and 9999."
+        Display "Enter a course number"
+        Input course_number
+    End While
+
+
+    // Results
+    Display "The course number ", course_number, " is valid."
+End Module
