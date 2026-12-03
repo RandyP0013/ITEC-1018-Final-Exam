@@ -1,0 +1,28 @@
+﻿// Main
+Module main()
+    // Declare variables
+    Declare Int num_items
+    Declare Real price_per_item
+    Declare Real subtotal
+    Declare Real sales_tax
+    Declare Real total
+
+
+    // Get input from the user
+    Display "Enter the number of items"
+    Input num_items
+    Display "Enter the price per item"
+    Input price_per_item
+
+
+    // Calculate subtotal, tax (8%), and total
+    Set subtotal = num_items * price_per_item
+    Set sales_tax = subtotal * 0.08
+    Set total = subtotal + sales_tax
+
+
+    // Display results as currency
+    Display "Subtotal: $", subtotal
+    Display "Sales tax: $", sales_tax
+    Display "Total: $", total
+End Module
